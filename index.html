@@ -1,90 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10141c">
+    <meta name="description" content="MechMate - Mechanical Engineering Hub">
     <title>MechMate</title>
-
-    <!-- Connect CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-
     <header>
-        <div class="logo">M</div>
+        <img class="brand-icon" src="./icon.svg" alt="MechMate gear and M emblem">
         <div>
             <h1>MechMate</h1>
-            <div class="sub">
-                MECHANICAL ENGINEERING HUB
-            </div>
+            <div class="sub">MECHANICAL ENGINEERING HUB</div>
         </div>
     </header>
 
     <section class="welcome">
         <div class="sub">WELCOME, ENGINEER</div>
         <h2>Think. Calculate. Create.</h2>
-        <p class="sub">
-            Your engineering journey starts here.
-        </p>
+        <p class="sub">Your engineering journey starts here.</p>
     </section>
 
     <h3>Engineering Tools</h3>
-
     <div class="grid">
-
-        <div class="card" onclick="openTool('calculator')">
-            <span>∑</span>
-            <h3>Calculators</h3>
-            <p>Engineering calculations</p>
-        </div>
-
-        <div class="card" onclick="openTool('converter')">
-            <span>⇄</span>
-            <h3>Unit Converter</h3>
-            <p>Convert engineering units</p>
-        </div>
-
-        <div class="card" onclick="openTool('formulas')">
-            <span>📐</span>
-            <h3>Formulas</h3>
-            <p>Engineering references</p>
-        </div>
-
-        <div class="card" onclick="openTool('notes')">
-            <span>📚</span>
-            <h3>Student Hub</h3>
-            <p>Study and notes</p>
-        </div>
-
-        <div class="card" onclick="openTool('workshop')">
-            <span>⚙️</span>
-            <h3>Workshop Tools</h3>
-            <p>Manufacturing resources</p>
-        </div>
-
-        <div class="card" onclick="openTool('about')">
-            <span>ℹ️</span>
-            <h3>About MechMate</h3>
-            <p>About the application</p>
-        </div>
-
+        <div class="card" onclick="openTool('calculator')"><span>∑</span><h3>Calculators</h3><p>Engineering calculations</p></div>
+        <div class="card" onclick="openTool('converter')"><span>⇄</span><h3>Unit Converter</h3><p>Convert engineering units</p></div>
+        <div class="card" onclick="openTool('formulas')"><span>📐</span><h3>Formulas</h3><p>Engineering references</p></div>
+        <div class="card" onclick="openTool('notes')"><span>📚</span><h3>Student Hub</h3><p>Study and notes</p></div>
+        <div class="card" onclick="openTool('workshop')"><span>⚙️</span><h3>Workshop Tools</h3><p>Manufacturing resources</p></div>
+        <div class="card" onclick="openTool('about')"><span>ℹ️</span><h3>About MechMate</h3><p>About the application</p></div>
     </div>
 
     <div id="result"></div>
+    <footer>MECHMATE V1.0<br>BUILT FOR ENGINEERING STUDENTS</footer>
 
-    <footer>
-        MECHMATE V1.0
-        <br>
-        BUILT FOR ENGINEERING STUDENTS
-    </footer>
-
-    <!-- Connect JavaScript -->
-    <script src="script.js"></script>
-
+    <script src="./script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(error => console.error("MechMate offline setup:", error));
+        });
+      }
+    </script>
 </body>
 </html>
-
