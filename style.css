@@ -1,145 +1,19 @@
-
 /* MECHMATE - MAIN DESIGN */
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 20px;
-    background: #10141c;
-    color: #f2f4f8;
-    font-family: Arial, sans-serif;
-}
-
-/* HEADER */
-
-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo {
-    background: linear-gradient(135deg, #e4eaf2, #71839a);
-    color: #10141c;
-    padding: 14px;
-    border-radius: 13px;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-h1 {
-    font-size: 22px;
-    margin: 0;
-}
-
-.sub {
-    color: #9ba6b5;
-    font-size: 12px;
-}
-
-/* WELCOME SECTION */
-
-.welcome {
-    background: linear-gradient(135deg, #293c52, #19212d);
-    padding: 22px;
-    border-radius: 18px;
-    margin-top: 25px;
-}
-
-/* DASHBOARD GRID */
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 18px;
-}
-
-.card {
-    background: #1d2531;
-    border: 1px solid #354354;
-    border-radius: 15px;
-    padding: 18px;
-    min-height: 125px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.card:active {
-    transform: scale(0.97);
-}
-
-.card span {
-    font-size: 27px;
-}
-
-.card h3 {
-    font-size: 15px;
-    margin: 12px 0 5px;
-}
-
-.card p {
-    font-size: 11px;
-    color: #a6b1bf;
-    margin: 0;
-}
-
-/* BUTTONS */
-
-button {
-    background: #dce3ed;
-    color: #111722;
-    border: none;
-    padding: 12px;
-    border-radius: 9px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* INPUT FIELDS */
-
-input,
-select,
-textarea {
-    background: #101720;
-    color: white;
-    border: 1px solid #536072;
-    padding: 12px;
-    border-radius: 8px;
-    width: 100%;
-    margin: 8px 0;
-}
-
-/* RESULT SECTION */
-
-#result {
-    background: #1d2531;
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 15px;
-    display: none;
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    color: #8793a2;
-    font-size: 11px;
-    margin: 35px 0;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 360px) {
-    body {
-        padding: 13px;
-    }
-
-    .card {
-        padding: 13px;
-    }
-}
+* { box-sizing: border-box; }
+body { margin:0; padding:20px; background:#10141c; color:#f2f4f8; font-family:Arial,sans-serif; }
+header { display:flex; align-items:center; gap:12px; }
+.brand-icon { width:58px; height:58px; object-fit:contain; border-radius:13px; background:#000; }
+h1 { font-size:22px; margin:0; letter-spacing:.2px; }
+.sub { color:#9ba6b5; font-size:12px; }
+.welcome { background:linear-gradient(135deg,#293c52,#19212d); padding:22px; border-radius:18px; margin-top:25px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+.card { background:#1d2531; border:1px solid #354354; border-radius:15px; padding:18px; min-height:125px; cursor:pointer; transition:.2s; }
+.card:active { transform:scale(.97); }
+.card span { font-size:27px; }
+.card h3 { font-size:15px; margin:12px 0 5px; }
+.card p { font-size:11px; color:#a6b1bf; margin:0; }
+button { background:#dce3ed; color:#111722; border:0; padding:12px; border-radius:9px; font-weight:bold; cursor:pointer; }
+input,select,textarea { background:#101720; color:white; border:1px solid #536072; padding:12px; border-radius:8px; width:100%; margin:8px 0; }
+#result { background:#1d2531; border-radius:12px; padding:16px; margin-top:15px; display:none; }
+footer { text-align:center; color:#8793a2; font-size:11px; margin:35px 0; }
+@media(max-width:360px) { body{padding:13px;} .card{padding:13px;} }
