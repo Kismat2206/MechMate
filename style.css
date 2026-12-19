@@ -164,3 +164,77 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 22px
   .orbit-two { width: 105px; height: 105px; }
   .graphic-label { display: none; }
 }
+
+
+/* V2.0 FINISHING PASS — consistent industrial styling for live modules */
+:focus-visible {
+  outline: 2px solid #c5c9cb;
+  outline-offset: 3px;
+}
+.module-card:active, .primary-action:active, #result button:active {
+  transform: translateY(1px);
+}
+.module-card:focus-visible, .primary-action:focus-visible, #result button:focus-visible {
+  outline: 2px solid #d0d5d6;
+  outline-offset: 3px;
+}
+
+/* Keep calculator, converter, notes and workshop result panels on-brand. */
+#result [style*="background:#293c52"],
+#result [style*="background: #293c52"] {
+  background: linear-gradient(145deg, #292e32, #1c2023) !important;
+  border: 1px solid #454d51;
+  border-radius: 3px !important;
+  color: #e4e8e9;
+}
+#result [style*="background:#293c52"] p,
+#result [style*="background: #293c52"] p {
+  color: #aab2b5;
+}
+#result h2, #result h3 {
+  letter-spacing: -.25px;
+}
+#result h2 {
+  color: #e4e8e9;
+  overflow-wrap: anywhere;
+}
+#result button {
+  transition: filter .18s ease, transform .18s ease;
+}
+#result button:hover {
+  filter: brightness(1.08);
+}
+#result input::placeholder, #result textarea::placeholder {
+  color: #737e83;
+}
+#result label {
+  display: block;
+  margin-top: 12px;
+  color: #c0c7ca;
+  font-size: 12px;
+}
+#result > div {
+  max-width: 100%;
+}
+@media (max-width: 390px) {
+  #result {
+    padding: 16px;
+  }
+  .section-heading h2 {
+    font-size: 19px;
+  }
+  .section-count {
+    font-size: 8px;
+  }
+  .module-card {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
