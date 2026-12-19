@@ -46,11 +46,11 @@ button { color: inherit; }
 .hero-panel {
   position: relative; overflow: hidden; display: grid; grid-template-columns: 1.15fr .85fr;
   min-height: 310px; margin-top: 26px; border: 1px solid #41474b; border-radius: 5px;
-  background: linear-gradient(112deg, #252a2e 0%, #1a1e21 54%, #131618 100%);
+  background: #000000;
   box-shadow: 0 18px 45px rgba(0,0,0,.22);
 }
 .hero-panel:before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background-image: repeating-linear-gradient(0deg, transparent 0 4px, rgba(255,255,255,.05) 5px, transparent 6px);
 }
 .hero-copy { position: relative; z-index: 2; align-self: center; padding: 38px 42px; }
