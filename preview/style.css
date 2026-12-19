@@ -140,14 +140,13 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 22px
   .topbar-right { gap: 8px; }
   .system-status { display: none; }
   .version-tag { font-size: 8px; padding: 6px; }
-  .hero-panel { grid-template-columns: 1fr .65fr; min-height: 275px; }
+  .hero-panel { grid-template-columns: 1fr; min-height: 275px; }
   .hero-copy { padding: 27px 22px; }
   .hero-copy h2 { font-size: clamp(31px, 8vw, 43px); }
   .hero-copy p { font-size: 11px; }
-  .hero-graphic { min-height: 245px; }
+  .hero-graphic { min-height: 190px; width: 100%; background: #000; }
   .gear-mark { font-size: 90px; }
-  .orbit { width: 180px; height: 180px; }
-  .orbit-two { width: 140px; height: 140px; }
+  .orbit, .orbit-two { display: none; }
   .label-top, .label-bottom { right: 10px; font-size: 6px; }
   .module-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .module-card { min-height: 150px; padding: 14px; }
@@ -159,10 +158,9 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 22px
 @media (max-width: 390px) {
   .hero-panel { grid-template-columns: 1fr; }
   .hero-copy { padding-bottom: 8px; }
-  .hero-graphic { min-height: 145px; }
+  .hero-graphic { min-height: 170px; width: 100%; background: #000; }
   .gear-mark { font-size: 78px; }
-  .orbit { width: 135px; height: 135px; }
-  .orbit-two { width: 105px; height: 105px; }
+  .orbit, .orbit-two { display: none; }
   .graphic-label { display: none; }
 }
 
