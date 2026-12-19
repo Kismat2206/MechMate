@@ -126,7 +126,33 @@
     gears:{title:"Gears & Drives",description:"Gears transmit rotary motion and torque between shafts.",applications:"Speed reduction, speed increase and direction changes.",parts:"Spur, helical, bevel, worm and rack-and-pinion gear arrangements."},
     maintenance:{title:"Preventive Maintenance",description:"Planned inspections and servicing help maintain equipment condition.",applications:"Lubrication, cleaning, inspection and scheduled replacement.",parts:"Follow manufacturer procedures, isolate equipment before servicing, and record findings."}
   };
-  if(typeof workshopData !== "undefined") Object.assign(workshopData,extraWorkshop);
+  if(typeof workshopData !== "undefined") {
+    Object.assign(workshopData,extraWorkshop);
+    // Workshop machine photos. Images are hosted by Wikimedia Commons; source credits are shown in-app.
+    Object.assign(workshopData, {
+      lathe:{...workshopData.lathe,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Lathe_machine.jpg/960px-Lathe_machine.jpg",imageCredit:"Gerardolagunes / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Lathe_machine.jpg"},
+      drilling:{...workshopData.drilling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/DrillMachine.jpg/617px-DrillMachine.jpg",imageCredit:"Audriusa / Wikimedia Commons — CC BY-SA 3.0 and GFDL",imageSource:"https://commons.wikimedia.org/wiki/File:DrillMachine.jpg"},
+      milling:{...workshopData.milling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Milling_machine.jpg/576px-Milling_machine.jpg",imageCredit:"Pavel Ševela / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Milling_machine.jpg"},
+      cnc:{...workshopData.cnc,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/CNC_machine.jpg/960px-CNC_machine.jpg",imageCredit:"Elma Verhouden / Wikimedia Commons — Public domain",imageSource:"https://commons.wikimedia.org/wiki/File:CNC_machine.jpg"}
+    });
+    window.showWorkshopInfo = function() {
+      const select=document.getElementById("workshopSelect");
+      const output=document.getElementById("workshopInfo");
+      if(!select || !output) return;
+      const item=workshopData[select.value];
+      if(!item) { output.innerHTML=""; return; }
+      const imageBlock=item.image
+        ? '<figure class="mm-machine-figure"><img src="'+item.image+'" alt="'+item.title+' in a mechanical workshop" loading="lazy"><figcaption>Machine reference image · <a href="'+item.imageSource+'" target="_blank" rel="noopener">Image source and licence</a><br><small>'+item.imageCredit+'</small></figcaption></figure>'
+        : "";
+      output.innerHTML='<div class="mm-machine-panel">'+imageBlock+
+        '<h3>'+item.title+'</h3><p><b>Description</b></p><p>'+item.description+'</p>'+
+        '<p><b>Applications</b></p><p>'+item.applications+'</p>'+
+        '<p><b>Main parts / information</b></p><p>'+item.parts+'</p></div>';
+    };
+    const style=document.createElement("style");
+    style.textContent='.mm-machine-figure{margin:14px 0 18px;border:1px solid #3b4247;background:#090b0d;padding:8px;border-radius:4px}.mm-machine-figure img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:2px}.mm-machine-figure figcaption{padding:8px 3px 2px;color:#929a9e;font-size:11px;line-height:1.6}.mm-machine-figure a{color:#c5c9cb;text-decoration:underline}.mm-machine-panel{background:#202428;border:1px solid #353a3e;padding:16px;margin-top:14px;border-radius:4px}';
+    document.head.appendChild(style);
+  }
 
   // 5) Student Hub: keep existing notes/tasks and add revision cards.
   const revision = {
