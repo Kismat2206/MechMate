@@ -124,7 +124,7 @@
     Object.assign(workshopData, {
       lathe:{...workshopData.lathe,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Lathe_machine.jpg/960px-Lathe_machine.jpg",imageCredit:"Gerardolagunes / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Lathe_machine.jpg"},
       drilling:{...workshopData.drilling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/DrillMachine.jpg/617px-DrillMachine.jpg",imageCredit:"Audriusa / Wikimedia Commons — CC BY-SA 3.0 and GFDL",imageSource:"https://commons.wikimedia.org/wiki/File:DrillMachine.jpg"},
-      milling:{...workshopData.milling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Milling_machine.jpg/576px-Milling_machine.jpg",imageCredit:"Pavel Ševela / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Milling_machine.jpg"},
+      milling:{...workshopData.milling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Milling_machine.jpg/960px-Milling_machine.jpg",imageCredit:"Pavel Ševela / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Milling_machine.jpg"},
       cnc:{...workshopData.cnc,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/CNC_machine.jpg/960px-CNC_machine.jpg",imageCredit:"Elma Verhouden / Wikimedia Commons — Public domain",imageSource:"https://commons.wikimedia.org/wiki/File:CNC_machine.jpg"},
       bearings:{...workshopData.bearings,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Ball-bearing-plain.png/960px-Ball-bearing-plain.png",imageCredit:"Niabot / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Ball-bearing-plain.png"},
       gears:{...workshopData.gears,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Beve_gear_schematic.png/960px-Beve_gear_schematic.png",imageCredit:"Ralf Pfeifer / Wikimedia Commons — GFDL and CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Beve_gear_schematic.png"},
@@ -136,7 +136,7 @@
       const item=workshopData[select.value];
       if(!item) { output.innerHTML=""; return; }
       const imageBlock=item.image
-        ? '<figure class="mm-machine-figure"><img src="'+item.image+'" alt="'+item.title+' in a mechanical workshop" loading="lazy"><figcaption>Machine reference image · <a href="'+item.imageSource+'" target="_blank" rel="noopener">Image source and licence</a><br><small>'+item.imageCredit+'</small></figcaption></figure>'
+        ? '<figure class="mm-machine-figure"><img src="'+item.image+'" alt="'+item.title+' in a mechanical workshop" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'"><figcaption>Machine reference image · <a href="'+item.imageSource+'" target="_blank" rel="noopener">Image source and licence</a><br><small>'+item.imageCredit+'</small></figcaption></figure>'
         : "";
       output.innerHTML='<div class="mm-machine-panel">'+imageBlock+
         '<h3>'+item.title+'</h3><p><b>Description</b></p><p>'+item.description+'</p>'+
