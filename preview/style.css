@@ -68,10 +68,10 @@ button { color: inherit; }
 }
 .primary-action:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .primary-action span { font-size: 16px; }
-.hero-graphic { position: relative; min-height: 270px; overflow: hidden; }
+.hero-graphic { position: relative; min-height: 270px; overflow: hidden; background: #000; }
 .hero-graphic:after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, #1d2225 0%, transparent 30%, transparent 75%, rgba(0,0,0,.14));
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: #000;
 }
 .orbit { position: absolute; z-index: 1; width: 245px; height: 245px; border: 1px solid rgba(190,198,201,.23); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); }
 .orbit-one:before, .orbit-two:before { content: ""; position: absolute; inset: 13px; border: 1px dashed rgba(190,198,201,.22); border-radius: 50%; }
