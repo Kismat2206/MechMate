@@ -504,54 +504,23 @@ function escapeHTML(value) {
 // ==================================
 
 const unitData = {
- length: {
-  mm:0.001,
-  cm:0.01,
-  m:1,
-  km:1000,
-  inch:0.0254,
-  feet:0.3048
- },
-
- mass: {
-  mg:0.000001,
-  g:0.001,
-  kg:1,
-  tonne:1000
- },
-
- force: {
-  N:1,
-  kN:1000,
-  lbf:4.4482216153
- },
-
- pressure: {
-  Pa:1,
-  kPa:1000,
-  MPa:1000000,
-  bar:100000,
-  psi:6894.757293
- },
-
- power: {
-  W:1,
-  kW:1000,
-  hp:745.699872
- },
-
- energy: {
-  J:1,
-  kJ:1000,
-  MJ:1000000,
-  kWh:3600000
- },
-
- temperature: {
-  C:"C",
-  F:"F",
-  K:"K"
- }
+ length: { nm:1e-9, micrometre:1e-6, mm:0.001, cm:0.01, m:1, km:1000, inch:0.0254, feet:0.3048, yard:0.9144, mile:1609.344 },
+ area: { mm2:1e-6, cm2:1e-4, m2:1, km2:1e6, hectare:10000, acre:4046.8564224, inch2:0.00064516, feet2:0.09290304 },
+ volume: { mm3:1e-9, cm3:1e-6, mL:1e-6, L:0.001, m3:1, inch3:0.000016387064, feet3:0.0283168466, US_gallon:0.0037854118 },
+ mass: { mg:1e-6, g:0.001, kg:1, quintal:100, tonne:1000, ounce:0.0283495231, pound:0.45359237 },
+ time: { ms:0.001, second:1, minute:60, hour:3600, day:86400 },
+ speed: { 'm/s':1, 'km/h':1/3.6, 'km/s':1000, 'ft/s':0.3048, mph:0.44704 },
+ acceleration: { 'm/s2':1, 'cm/s2':0.01, 'ft/s2':0.3048, g:9.80665 },
+ force: { mN:0.001, N:1, kN:1000, MN:1e6, kgf:9.80665, lbf:4.4482216153 },
+ pressure: { Pa:1, kPa:1000, MPa:1e6, GPa:1e9, bar:100000, mbar:100, atm:101325, psi:6894.757293, 'kgf/cm2':98066.5, mmHg:133.322387 },
+ power: { mW:0.001, W:1, kW:1000, MW:1e6, hp:745.699872, 'metric_hp':735.49875 },
+ energy: { J:1, kJ:1000, MJ:1e6, cal:4.184, kcal:4184, Wh:3600, kWh:3600000, 'BTU':1055.05585 },
+ torque: { 'N·m':1, 'N·mm':0.001, 'kN·m':1000, 'kgf·m':9.80665, 'lbf·ft':1.35581795, 'lbf·in':0.112984829 },
+ density: { 'kg/m3':1, 'g/cm3':1000, 'g/mL':1000, 'kg/L':1000, 'lb/ft3':16.0184634 },
+ flow: { 'm3/s':1, 'm3/min':1/60, 'm3/h':1/3600, 'L/s':0.001, 'L/min':1/60000, 'L/h':1/3600000 },
+ angle: { degree:Math.PI/180, radian:1, revolution:2*Math.PI },
+ frequency: { Hz:1, kHz:1000, MHz:1e6, rpm:1/60 },
+ temperature: { C:"C", F:"F", K:"K" }
 };
 
 // OPEN CONVERTER
@@ -571,11 +540,21 @@ function showConverter() {
 
   <select id="unitType" onchange="updateUnits()">
    <option value="length">Length</option>
+   <option value="area">Area</option>
+   <option value="volume">Volume</option>
    <option value="mass">Mass</option>
+   <option value="time">Time</option>
+   <option value="speed">Speed</option>
+   <option value="acceleration">Acceleration</option>
    <option value="force">Force</option>
+   <option value="torque">Torque</option>
+   <option value="density">Density</option>
+   <option value="flow">Volumetric flow rate</option>
    <option value="pressure">Pressure</option>
    <option value="power">Power</option>
    <option value="energy">Energy</option>
+   <option value="angle">Angle</option>
+   <option value="frequency">Frequency</option>
    <option value="temperature">Temperature</option>
   </select>
 
@@ -634,6 +613,19 @@ function updateUnits() {
 
  if(type === "length") to.value = "mm";
  if(type === "mass") to.value = "g";
+ if(type === "area") to.value = "mm2";
+ if(type === "volume") to.value = "L";
+ if(type === "time") to.value = "minute";
+ if(type === "speed") to.value = "km/h";
+ if(type === "acceleration") to.value = "g";
+ if(type === "force") to.value = "kN";
+ if(type === "torque") to.value = "N·m";
+ if(type === "density") to.value = "kg/m3";
+ if(type === "flow") to.value = "L/min";
+ if(type === "energy") to.value = "kJ";
+ if(type === "power") to.value = "kW";
+ if(type === "angle") to.value = "degree";
+ if(type === "frequency") to.value = "rpm";
  if(type === "pressure") to.value = "bar";
  if(type === "temperature") to.value = "F";
 
