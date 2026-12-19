@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="76" fill="#000"/>
+<g fill="#bfc0c2">
+<!-- Open segmented gear ring, deliberately broken at the M terminals -->
+<path fill-rule="evenodd" d="
+M222 64h68l12 43 36 15 37-22 48 48-22 37 15 36 43 12v68l-43 12-15 36 22 37-48 48-37-22-36 15-12 43h-68l-12-43-36-15-37 22-48-48 22-37-15-36-43-12v-68l43-12 15-36-22-37 48-48 37 22 36-15z
+M256 119a137 137 0 1 0 0 274 137 137 0 1 0 0-274z"/>
+<!-- Distinctive open gaps matching the reference mark -->
+<path d="M0 222H190V286H0Z" fill="#000"/>
+<path d="M322 222H512V286H322Z" fill="#000"/>
+<!-- Angular M with long left stem and stepped right terminal -->
+<path d="M150 222H240L300 310L360 222H418V286H360L300 374L240 286V430H174V286H150Z"/>
+<path d="M360 286H442L420 350H360Z"/>
+</g>
+</svg>
