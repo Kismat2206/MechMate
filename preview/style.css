@@ -235,3 +235,21 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 22px
     transition-duration: .01ms !important;
   }
 }
+
+
+/* V2.0 expanded reference and study layouts */
+.mm-reference-card{margin:12px 0;padding:16px;background:linear-gradient(145deg,#202428,#171a1d);border:1px solid #3a4145;border-radius:4px}
+.mm-reference-card h3{margin:8px 0;color:#e5e8e9}
+.mm-reference-card p{color:#aab2b5;line-height:1.55}
+.mm-reference-card small{color:#929da1;line-height:1.5}
+.mm-equation{margin:10px 0;padding:12px;background:#080a0b;border-left:2px solid #aeb5b8;color:#e5e8e9;font-size:17px;letter-spacing:.3px;overflow-wrap:anywhere}
+.mm-table-wrap{overflow-x:auto;margin:12px 0}
+.mm-table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}
+.mm-table th,.mm-table td{padding:11px 9px;border-bottom:1px solid #343b3f;text-align:left;vertical-align:top}
+.mm-table th{color:#c8ced0;background:#101315}
+.mm-table td{color:#d4d9da}
+.mm-table small{display:block;color:#929da1;margin-top:5px;max-width:230px;line-height:1.4}
+.mm-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mm-check{display:block;padding:8px 0;color:#c5cbcd}
+.mm-check input{display:inline-block;width:auto;margin-right:8px}
+@media(max-width:520px){.mm-study-grid{grid-template-columns:1fr}.mm-reference-card{padding:13px}.mm-equation{font-size:15px}}
