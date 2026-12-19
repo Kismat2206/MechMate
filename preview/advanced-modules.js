@@ -22,9 +22,9 @@
     {name:"Electrical Power (DC)",formula:"P = VI",fields:["Voltage (V)","Current (A)"],unit:"W",calculate:v=>v[0]*v[1]},
     {name:"Factor of Safety",formula:"FOS = Failure strength / Working stress",fields:["Failure strength (MPa)","Working stress (MPa)"],unit:"Ratio",calculate:v=>v[0]/v[1]}
   ];
-  if (Array.isArray(window.calculators)) {
-    const existing = new Set(window.calculators.map(c=>c.name));
-    extraCalculators.forEach(c=>{if(!existing.has(c.name)) window.calculators.push(c);});
+  if (typeof calculators !== "undefined" && Array.isArray(calculators)) {
+    const existing = new Set(calculators.map(c=>c.name));
+    extraCalculators.forEach(c=>{if(!existing.has(c.name)) calculators.push(c);});
   }
 
   // 2) Formula library: concise references with SI units.
@@ -104,7 +104,7 @@
     gears:{title:"Gears & Drives",description:"Gears transmit rotary motion and torque between shafts.",applications:"Speed reduction, speed increase and direction changes.",parts:"Spur, helical, bevel, worm and rack-and-pinion gear arrangements."},
     maintenance:{title:"Preventive Maintenance",description:"Planned inspections and servicing help maintain equipment condition.",applications:"Lubrication, cleaning, inspection and scheduled replacement.",parts:"Follow manufacturer procedures, isolate equipment before servicing, and record findings."}
   };
-  if(window.workshopData) Object.assign(window.workshopData,extraWorkshop);
+  if(typeof workshopData !== "undefined") Object.assign(workshopData,extraWorkshop);
 
   // 5) Student Hub: keep existing notes/tasks and add revision cards.
   const revision = {
