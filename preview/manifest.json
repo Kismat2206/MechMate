@@ -9,9 +9,9 @@
   "theme_color": "#10141c",
   "icons": [
     {
-      "src": "./mechmate-logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "./mechmate-original-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
