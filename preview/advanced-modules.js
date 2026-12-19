@@ -29,44 +29,36 @@
 
   // 2) Formula library: concise references with SI units.
   const formulaGroups = [
-    ["Engineering mechanics",[
-      ["Newton's second law","F = ma","Force N; mass kg; acceleration m/s²"],
-      ["Work","W = Fs cos θ","Work J; force N; displacement m"],
-      ["Power","P = W/t","Power W; work J; time s"],
-      ["Kinetic energy","KE = ½mv²","Energy J; mass kg; velocity m/s"],
-      ["Centripetal force","Fc = mv²/r","Force N; radius m"]
-    ]],
-    ["Strength of materials",[
-      ["Normal stress","σ = F/A","Stress Pa; force N; area m²"],
-      ["Normal strain","ε = ΔL/L","Dimensionless"],
-      ["Young's modulus","E = σ/ε","Modulus Pa"],
-      ["Bending stress","σ = My/I","Moment N·m; y m; I m⁴"],
-      ["Torsion equation","T/J = τ/r = Gθ/L","T N·m; polar J m⁴; shear τ Pa"]
-    ]],
-    ["Thermal engineering",[
-      ["Sensible heat","Q = mcΔT","Heat J; c J/(kg·K)"],
-      ["Linear expansion","ΔL = αLΔT","Expansion m; α 1/K"],
-      ["Thermal efficiency","η = Wout/Qin × 100","Efficiency percent"]
-    ]],
-    ["Fluid mechanics",[
-      ["Continuity","Q = Av","Flow m³/s; area m²; velocity m/s"],
-      ["Pressure","p = F/A","Pressure Pa"],
-      ["Hydraulic power","P = pQ","Power W"]
-    ]],
-    ["Manufacturing",[
-      ["Cutting speed","V = πDN/60","V m/s; D m; N RPM"],
-      ["Material removal rate (turning)","MRR ≈ πDdfN","Use consistent units; geometry-dependent"],
-      ["Gear ratio","i = driven teeth / driver teeth","Ratio"]
-    ]]
+    ["Engineering mechanics",[["Newton's second law","F = ma","Force N; mass kg; acceleration m/s²"],["Work","W = Fs cos θ","Work J; force N; displacement m"],["Power","P = W/t","Power W; work J; time s"],["Kinetic energy","KE = ½mv²","Energy J; mass kg; velocity m/s"],["Potential energy","PE = mgh","Energy J; mass kg; height m"],["Momentum","p = mv","Momentum kg·m/s"],["Impulse","J = FΔt = Δp","Impulse N·s"],["Centripetal force","Fc = mv²/r","Force N; radius m"],["Angular velocity","ω = 2πN/60","ω rad/s; N rpm"],["Centripetal acceleration","ac = v²/r = ω²r","Acceleration m/s²"]]],
+    ["Strength of materials",[["Normal stress","σ = F/A","Stress Pa; force N; area m²"],["Normal strain","ε = ΔL/L","Dimensionless"],["Young's modulus","E = σ/ε","Modulus Pa"],["Bending stress","σ = My/I","Moment N·m; y m; I m⁴"],["Torsion equation","T/J = τ/r = Gθ/L","T N·m; polar J m⁴; shear τ Pa"],["Shear stress","τ = V/A","Average shear stress Pa"],["Poisson's ratio","ν = −ε lateral / ε longitudinal","Dimensionless"],["Thermal stress","σ = EαΔT","Fully restrained bar; stress Pa"],["Bar elongation","δ = FL/AE","Uniform prismatic bar"],["Beam deflection","δmax = PL³/(48EI)","Simply supported beam with centre point load"]]],
+    ["Machine design",[["Torque from power","T = 9550 P/N","T N·m; P kW; N rpm"],["Gear ratio","i = driven teeth / driver teeth","Ideal ratio; speed ratio magnitude"],["Belt speed","v = πDN/60","v m/s; D m; N rpm"],["Centrifugal force","Fc = mω²r","Force N"],["Factor of safety","FOS = failure strength / working stress","Ratio; use consistent units"],["Bearing life","L10 = (C/P)^p × 10⁶ rev","p = 3 for ball; 10/3 for roller bearings"],["Spring force","F = kx","Force N; spring rate N/m"],["Spring energy","U = ½kx²","Energy J"]]],
+    ["Thermal engineering",[["Sensible heat","Q = mcΔT","Heat J; c J/(kg·K)"],["Linear expansion","ΔL = αLΔT","Expansion m; α 1/K"],["Thermal efficiency","η = Wout/Qin × 100","Efficiency percent"],["Heat conduction","Q̇ = kA(T1−T2)/L","Plane wall; heat rate W"],["Convection","Q̇ = hA(Ts−T∞)","Heat rate W"],["Ideal gas equation","pV = mRT","Absolute pressure Pa; temperature K"],["Carnot efficiency","η = 1 − TL/TH","Temperatures in kelvin"]]],
+    ["Fluid mechanics",[["Continuity","A1V1 = A2V2","Incompressible flow"],["Volumetric flow rate","Q = AV","Flow m³/s"],["Pressure","p = F/A","Pressure Pa"],["Hydraulic power","P = pQ","Power W"],["Bernoulli equation","p/ρg + V²/2g + z = constant","Ideal steady incompressible flow"],["Reynolds number","Re = ρVD/μ","Dimensionless"],["Hydrostatic pressure","p = ρgh","Gauge pressure Pa"]]],
+    ["Manufacturing & metrology",[["Cutting speed","V = πDN/60","V m/s; D m; N rpm"],["Turning MRR","MRR ≈ πDdfN","Approximate; use consistent units"],["Drilling MRR","MRR = (πD²/4)fN","D mm; feed mm/rev; N rpm gives mm³/min"],["Machining time","Tm = L/(fN)","L mm; f mm/rev; N rpm"],["Gear module","m = d/Z","Module mm; pitch diameter d mm; teeth Z"],["Percentage error","% error = |measured−true|/true × 100","Use matching units"]]],
+    ["Electrical & basic engineering",[["Electrical power","P = VI","DC power W"],["Ohm's law","V = IR","Voltage V; resistance Ω; current A"],["Electrical energy","E = Pt","Energy J when P is W and t is s"],["Efficiency","η = output/input × 100","Use same type of input and output"]]]
   ];
 
   function renderFormulaLibrary() {
     const target=box(); if(!target)return;
-    target.innerHTML = '<h3>Formula Library</h3><p class="sub">Grouped mechanical engineering references. Check sign conventions and assumptions for your problem.</p>' +
-      formulaGroups.map(group=>'<div class="mm-reference-card"><h3>'+group[0]+'</h3>'+
-      group[1].map(item=>'<div class="mm-equation">'+item[1]+'</div><b>'+item[0]+'</b><p>'+item[2]+'</p>').join('')+'</div>').join('');
+    target.innerHTML='<h3>Engineering Formula Library</h3><p class="sub">Expanded mechanical engineering reference equations. Check assumptions, sign conventions and units before applying a formula.</p>'+
+      '<input id="mmFormulaSearch" type="search" placeholder="Search formula, topic or symbol..." oninput="window.mmFilterFormulas()">'+
+      '<div id="mmFormulaGroups">'+formulaGroups.map((group,i)=>'<div class="mm-reference-card" data-formula-group="'+i+'"><h3>'+group[0]+' <small>('+group[1].length+')</small></h3>'+
+      group[1].map(item=>'<div class="mm-formula-item"><div class="mm-equation">'+item[1]+'</div><b>'+item[0]+'</b><p>'+item[2]+'</p></div>').join('')+'</div>').join('')+'</div>'+
+      '<p class="sub">Reference only: simplified equations may not cover every boundary condition or design standard.</p>';
+    window.mmFilterFormulas();
     target.style.display="block"; target.scrollIntoView({behavior:"smooth"});
   }
+  window.mmFilterFormulas=function(){
+    const q=(document.getElementById("mmFormulaSearch")?.value||"").toLowerCase();
+    document.querySelectorAll("[data-formula-group]").forEach(card=>{
+      let shown=0;
+      card.querySelectorAll(".mm-formula-item").forEach(item=>{
+        const match=item.textContent.toLowerCase().includes(q);
+        item.style.display=match?"block":"none"; if(match)shown++;
+      });
+      card.style.display=shown?"block":"none";
+    });
+  };
 
   // 3) Materials database — indicative values only; verify exact grade and condition.
   const materials = [
@@ -134,12 +126,8 @@
       drilling:{...workshopData.drilling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/DrillMachine.jpg/617px-DrillMachine.jpg",imageCredit:"Audriusa / Wikimedia Commons — CC BY-SA 3.0 and GFDL",imageSource:"https://commons.wikimedia.org/wiki/File:DrillMachine.jpg"},
       milling:{...workshopData.milling,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Milling_machine.jpg/576px-Milling_machine.jpg",imageCredit:"Pavel Ševela / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Milling_machine.jpg"},
       cnc:{...workshopData.cnc,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/CNC_machine.jpg/960px-CNC_machine.jpg",imageCredit:"Elma Verhouden / Wikimedia Commons — Public domain",imageSource:"https://commons.wikimedia.org/wiki/File:CNC_machine.jpg"},
-      bearings:{...workshopData.bearings,image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ball-bearing-numbered.png?width=960",imageCredit:"Niabot / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Ball-bearing-numbered.png"},
-      gears:{...workshopData.gears,image:"https://commons.wikimedia.org/wiki/Special:FilePath/Bevel_Gear_-_Straight_Spur_Gear_-_Helical_Gear_-_Herringbone_Gear_-_Mechanisms_-_Kolkata_2010-07-02_6456.JPG?width=960",imageCredit:"Biswarup Ganguly / Wikimedia Commons — CC BY 3.0 or GFDL",imageSource:"https://commons.wikimedia.org/wiki/File:Bevel_Gear_-_Straight_Spur_Gear_-_Helical_Gear_-_Herringbone_Gear_-_Mechanisms_-_Kolkata_2010-07-02_6456.JPG"},
-      metrology:{...workshopData.metrology,image:"https://commons.wikimedia.org/wiki/Special:FilePath/Vernier_caliper.svg?width=960",imageCredit:"Wikimedia Commons contributors — see file page for licence",imageSource:"https://commons.wikimedia.org/wiki/File:Vernier_caliper.svg"},
-      casting:{...workshopData.casting,image:"https://commons.wikimedia.org/wiki/Special:FilePath/Casting-process.png?width=960",imageCredit:"Vinodh Reddy Chennu / Wikimedia Commons — CC BY-SA",imageSource:"https://commons.wikimedia.org/wiki/File:Casting-process.png"},
-      welding:{...workshopData.welding,image:"https://commons.wikimedia.org/wiki/Special:FilePath/GMAW_diagram_en.svg?width=960",imageCredit:"Duk and Curkuma Putz / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:GMAW_diagram_en.svg"},
-      manufacturing:{...workshopData.manufacturing,image:"https://commons.wikimedia.org/wiki/Special:FilePath/Casting_processes.svg?width=960",imageCredit:"Wizard191 / Wikimedia Commons — CC BY-SA",imageSource:"https://commons.wikimedia.org/wiki/File:Casting_processes.svg"}
+      bearings:{...workshopData.bearings,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Ball-bearing-plain.png/960px-Ball-bearing-plain.png",imageCredit:"Niabot / Wikimedia Commons — CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Ball-bearing-plain.png"},
+      gears:{...workshopData.gears,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Beve_gear_schematic.png/960px-Beve_gear_schematic.png",imageCredit:"Ralf Pfeifer / Wikimedia Commons — GFDL and CC BY-SA 3.0",imageSource:"https://commons.wikimedia.org/wiki/File:Beve_gear_schematic.png"},
     });
     window.showWorkshopInfo = function() {
       const select=document.getElementById("workshopSelect");
