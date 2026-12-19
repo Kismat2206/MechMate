@@ -1,4 +1,4 @@
-const CACHE_NAME = "mechmate-preview-cache-v23";
+const CACHE_NAME = "mechmate-preview-cache-v24";
 const APP_SHELL = ["./", "./index.html", "./style.css", "./script.js", "./advanced-modules.js", "./manifest.json", "./mechmate-logo.png"];
 
 self.addEventListener("install", event => {
