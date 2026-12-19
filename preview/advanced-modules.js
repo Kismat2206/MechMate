@@ -153,15 +153,28 @@
     if(base) return base(name);
   };
 
-  // Add a dedicated materials card to the existing dashboard.
+  // Keep Materials as module 06 and About MechMate as module 07.
   const grid=document.querySelector(".module-grid");
-  if(grid && !document.getElementById("mmMaterialsCard")) {
-    const card=document.createElement("button");
-    card.id="mmMaterialsCard"; card.className="module-card"; card.type="button";
-    card.innerHTML='<span class="module-number">07 / MAT</span><span class="module-icon">◈</span><strong>Materials database</strong><small>Properties and applications of materials</small><span class="module-arrow">↗</span>';
-    card.addEventListener("click",()=>window.openTool("materials"));
-    grid.appendChild(card);
-    const count=document.querySelector(".section-count"); if(count)count.textContent="07 MODULES";
+  if(grid) {
+    let materialCard=document.getElementById("mmMaterialsCard");
+    if(!materialCard) {
+      materialCard=document.createElement("button");
+      materialCard.id="mmMaterialsCard"; materialCard.className="module-card"; materialCard.type="button";
+      materialCard.innerHTML='<span class="module-number">06 / MAT</span><span class="module-icon">◈</span><strong>Materials database</strong><small>Properties and applications of materials</small><span class="module-arrow">↗</span>';
+      materialCard.addEventListener("click",()=>window.openTool("materials"));
+    }
+    const aboutCard=Array.from(grid.querySelectorAll(".module-card")).find(card=>card.textContent.includes("About MechMate"));
+    const materialNumber=materialCard.querySelector(".module-number");
+    if(materialNumber) materialNumber.textContent="06 / MAT";
+    if(aboutCard) {
+      grid.insertBefore(materialCard,aboutCard);
+      const aboutNumber=aboutCard.querySelector(".module-number");
+      if(aboutNumber) aboutNumber.textContent="07 / INFO";
+    } else if(!materialCard.parentElement) {
+      grid.appendChild(materialCard);
+    }
+    const count=document.querySelector(".section-count");
+    if(count) count.textContent="07 MODULES";
   }
   // Replace the existing Student Hub button label with the richer module title.
   const cards=Array.from(document.querySelectorAll(".module-card"));
