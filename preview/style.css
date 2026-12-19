@@ -18,9 +18,7 @@ body {
   min-height: 100vh;
   padding: 0 18px;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% -20%, rgba(160,170,175,.10), transparent 48%),
-    linear-gradient(135deg, #111315 0%, #15181a 55%, #101214 100%);
+  background: #000000;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 button, input, select, textarea { font: inherit; }
