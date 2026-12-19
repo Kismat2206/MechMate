@@ -921,3 +921,7 @@ function showWorkshopInfo() {
   </div>
  `;
 }
+
+
+// Explicitly expose the navigation handler for all dashboard buttons.
+window.openTool = openTool;
