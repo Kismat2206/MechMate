@@ -98,7 +98,7 @@ let selectedCalculator = null;
 
 // OPEN DIFFERENT APP SECTIONS
 
-function openTool(name) {
+function mmBaseOpenTool(name) {
 
  const box = document.getElementById("result");
 
@@ -1016,7 +1016,7 @@ function mmStudentView(){
  root.innerHTML='<h3>Student Hub</h3><p class="sub">Subject-wise revision guides, personal notes and task tracking.</p><div class="mm-study-grid">'+mmSubjects.map(x=>'<article class="mm-reference-card"><b>'+x[0]+'</b><p>'+x[1]+'</p></article>').join("")+'</div><h3>My Notes</h3><label>Subject</label><select id="noteSubject">'+mmSubjects.map(x=>'<option>'+x[0]+'</option>').join("")+'<option>Other</option></select><input id="noteTitle" placeholder="Note title"><textarea id="noteBody" rows="5" placeholder="Write notes or revision points"></textarea><button onclick="saveNote()">Save Note</button><div id="notesList"></div><hr><h3>Study Task Manager</h3><input id="taskInput" placeholder="Assignment, revision or project task"><button onclick="addTask()">Add Task</button><div id="tasksList"></div><hr><h3>Revision checklist</h3>'+["Review lecture notes","Write key formulas with units","Solve a worked numerical example","Record doubts for the next class","Revise the previous topic"].map(x=>'<label class="mm-check"><input type="checkbox"> '+x+'</label>').join(""));
  displayNotes();displayTasks();
 }
-const mmOriginalOpenTool=openTool;
+const mmOriginalOpenTool=mmBaseOpenTool;
 function openTool(name){
  if(name==="formulas"){mmFormulaView("");const b=document.getElementById("result");b.style.display="block";b.scrollIntoView({behavior:"smooth"});return;}
  if(name==="workshop"){mmWorkshopView("");const b=document.getElementById("result");b.style.display="block";b.scrollIntoView({behavior:"smooth"});return;}
