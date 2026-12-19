@@ -71,13 +71,35 @@
   // 3) Materials database — indicative values only; verify exact grade and condition.
   const materials = [
     ["Mild steel","Ferrous metal","~7850","~200","Frames, brackets, general fabrication","Typical values; grade and processing change properties."],
-    ["Cast iron","Ferrous metal","~7200","~100–170","Machine beds, housings, engine blocks","Grey cast iron varies significantly by grade."],
-    ["Stainless steel 304","Stainless steel","~8000","~193","Corrosion-resistant equipment and fittings","Not a substitute for grade-specific design data."],
-    ["Aluminium 6061-T6","Non-ferrous alloy","~2700","~69","Lightweight frames, fixtures, transport parts","Temper strongly affects strength."],
+    ["Carbon steel 1020","Low-carbon steel","~7870","~205","Shafts, pins, structural parts","Properties depend on heat treatment and product form."],
+    ["Carbon steel 1045","Medium-carbon steel","~7850","~200","Shafts, gears, axles and pins","Heat treatment changes strength and hardness."],
+    ["Alloy steel 4140","Chromium-molybdenum steel","~7850","~205","High-load shafts, bolts and machine parts","Use grade- and condition-specific design data."],
+    ["Alloy steel 4340","Nickel-chromium-molybdenum steel","~7850","~205","Heavy-duty shafts, gears and aerospace parts","Mechanical properties vary with heat treatment."],
+    ["Stainless steel 304","Austenitic stainless steel","~8000","~193","Corrosion-resistant equipment and fittings","Not a substitute for grade-specific design data."],
+    ["Stainless steel 316","Austenitic stainless steel","~8000","~193","Chemical equipment, marine fittings and piping","Corrosion resistance depends on environment."],
+    ["Stainless steel 410","Martensitic stainless steel","~7750","~200","Valve parts, fasteners and wear-resistant components","Heat treatment affects hardness and strength."],
+    ["Tool steel D2","High-carbon high-chromium tool steel","~7700","~210","Dies, punches and wear-resistant tooling","Properties depend strongly on heat treatment."],
+    ["Grey cast iron","Ferrous casting alloy","~7200","~100–170","Machine beds, housings and engine blocks","Grade and graphite structure affect properties."],
+    ["Ductile cast iron","Nodular cast iron","~7100","~160–180","Pipes, hubs, brackets and automotive parts","Grade-specific strength values are essential."],
+    ["Aluminium 6061-T6","Aluminium alloy","~2700","~69","Lightweight frames, fixtures and transport parts","Temper strongly affects strength."],
+    ["Aluminium 2024-T3","Aluminium-copper alloy","~2780","~73","Aircraft structures and high-strength panels","Corrosion protection and temper matter."],
+    ["Aluminium 5052-H32","Aluminium-magnesium alloy","~2680","~70","Sheet metal, tanks and marine panels","Forming condition affects properties."],
+    ["Aluminium 7075-T6","High-strength aluminium alloy","~2810","~72","Aircraft fittings, fixtures and high-strength parts","Check corrosion and stress-corrosion requirements."],
     ["Copper","Non-ferrous metal","~8960","~117","Electrical conductors and heat exchangers","High thermal and electrical conductivity."],
-    ["Brass","Copper alloy","~8500","~100","Valves, fittings, bushes and decorative parts","Composition affects machinability and strength."],
-    ["Nylon 6","Engineering polymer","~1130","~2.5","Gears, rollers, wear pads","Moisture and temperature affect dimensions."],
-    ["PTFE","Engineering polymer","~2200","~0.5","Seals, liners and low-friction parts","Creep and temperature limits require checking."]
+    ["Brass","Copper-zinc alloy","~8500","~100","Valves, fittings, bushes and decorative parts","Composition affects machinability and strength."],
+    ["Phosphor bronze","Copper-tin alloy","~8800","~110","Springs, bushes, bearings and electrical contacts","Properties vary by alloy designation."],
+    ["Titanium Grade 2","Commercially pure titanium","~4510","~105","Chemical equipment, marine parts and medical components","Verify grade, environment and product form."],
+    ["Titanium Ti-6Al-4V","Titanium alloy","~4430","~114","Aerospace, high-performance and medical components","Heat treatment and specification affect properties."],
+    ["Magnesium AZ31B","Magnesium alloy","~1770","~45","Lightweight panels and housings","Requires appropriate corrosion and fire-safety controls."],
+    ["Nylon 6","Engineering polymer","~1130","~2.5","Gears, rollers and wear pads","Moisture and temperature affect dimensions."],
+    ["Acetal POM","Engineering polymer","~1410","~2.8","Precision gears, bearings and sliding parts","Grade and moisture conditions affect performance."],
+    ["HDPE","Thermoplastic polymer","~950","~0.8","Tanks, pipes, liners and wear strips","Temperature and long-term creep are important."],
+    ["Polypropylene (PP)","Thermoplastic polymer","~900","~1.5","Chemical tanks, containers and lightweight parts","Properties vary by grade and temperature."],
+    ["PVC (rigid)","Thermoplastic polymer","~1400","~3.0","Pipes, ducts and protective housings","Formulation and temperature affect properties."],
+    ["Polycarbonate (PC)","Engineering polymer","~1200","~2.3","Transparent guards, covers and impact-resistant panels","UV exposure and temperature can affect performance."],
+    ["PEEK","High-performance polymer","~1320","~3.6","High-temperature bearings, seals and precision parts","Expensive specialty material; grade matters."],
+    ["Alumina ceramic","Technical ceramic","~3900","~300","Electrical insulators, wear parts and ceramic bearings","Brittle behaviour requires careful design."],
+    ["Borosilicate glass","Technical glass","~2230","~64","Laboratory equipment, sight glasses and thermal components","Avoid impact and unsuitable thermal shock."]
   ];
   function renderMaterials() {
     const target=box(); if(!target)return;
