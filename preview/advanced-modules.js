@@ -158,7 +158,7 @@
   if(grid && !document.getElementById("mmMaterialsCard")) {
     const card=document.createElement("button");
     card.id="mmMaterialsCard"; card.className="module-card"; card.type="button";
-    card.innerHTML='<span class="module-number">06 / MAT</span><span class="module-icon">◈</span><strong>Materials database</strong><small>Properties and applications of materials</small><span class="module-arrow">↗</span>';
+    card.innerHTML='<span class="module-number">07 / MAT</span><span class="module-icon">◈</span><strong>Materials database</strong><small>Properties and applications of materials</small><span class="module-arrow">↗</span>';
     card.addEventListener("click",()=>window.openTool("materials"));
     grid.appendChild(card);
     const count=document.querySelector(".section-count"); if(count)count.textContent="07 MODULES";
