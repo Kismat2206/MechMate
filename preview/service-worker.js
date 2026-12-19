@@ -1,30 +1,43 @@
-const CACHE_NAME = "mechmate-preview-cache-v19";
+const CACHE_NAME = "mechmate-preview-cache-v20";
 const APP_SHELL = ["./", "./index.html", "./style.css", "./script.js", "./manifest.json", "./mechmate-logo.png"];
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
+  );
   self.skipWaiting();
 });
+
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+    // Only remove older MechMate V2 preview caches. Never delete V1 or other site caches.
+    await Promise.all(
+      keys
+        .filter(key => key.startsWith("mechmate-preview-cache-") && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
+    );
     await self.clients.claim();
   })());
 });
+
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  // Network-first so website fixes are not hidden behind an old cached app shell.
   event.respondWith((async () => {
-    const cached = await caches.match(event.request);
-    if (cached) return cached;
     try {
       const response = await fetch(event.request);
-      if (response && response.ok && new URL(event.request.url).origin === self.location.origin) {
+      if (response && response.ok && requestUrl.href.startsWith(self.registration.scope)) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, copy);
       }
       return response;
     } catch (error) {
-      return caches.match("./index.html");
+      return (await caches.match(event.request)) || (await caches.match("./index.html"));
     }
   })());
 });
